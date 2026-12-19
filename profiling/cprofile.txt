@@ -1,0 +1,13 @@
+         104001 function calls (103001 primitive calls) in 0.047 seconds
+
+   Ordered by: cumulative time
+   List reduced from 25 to 5 due to restriction <5>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+     1000    0.005    0.000    0.047    0.000 /mnt/data/habit-tracker-cli-fixed/habit-tracker-cli/src/habit_tracker/analyzers/habit_tracker.py:136(statistics)
+     4000    0.003    0.000    0.017    0.000 /mnt/data/habit-tracker-cli-fixed/habit-tracker-cli/src/habit_tracker/decorators/tools.py:17(wrapper)
+     4000    0.001    0.000    0.012    0.000 /mnt/data/habit-tracker-cli-fixed/habit-tracker-cli/src/habit_tracker/decorators/tools.py:28(wrapper)
+     4000    0.009    0.000    0.011    0.000 /mnt/data/habit-tracker-cli-fixed/habit-tracker-cli/src/habit_tracker/analyzers/habit_tracker.py:107(longest_streak)
+     4000    0.003    0.000    0.011    0.000 /mnt/data/habit-tracker-cli-fixed/habit-tracker-cli/src/habit_tracker/decorators/tools.py:64(wrapper)
+
+

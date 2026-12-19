@@ -1,0 +1,20 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.coverage
+htmlcov/
+.pytest_cache/
+*.prof
+
+# Runtime output is generated locally
+data/output*.json
+data/test_*.json
+data/invalid.json
+data/missing_folder/
+data/app.log
+
+*.egg-info/
+build/
+dist/

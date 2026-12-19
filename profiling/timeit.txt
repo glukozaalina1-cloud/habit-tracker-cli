@@ -1,0 +1,10 @@
+timeit results (1000 repetitions):
+category_filter: 0.000493 sec / 1000 calls (0.000000493 sec/call)
+frequency_filter: 0.009951 sec / 1000 calls (0.000009951 sec/call)
+statistics: 0.039246 sec / 1000 calls (0.000039246 sec/call)
+longest_streak: 0.002089 sec / 1000 calls (0.000002089 sec/call)
+
+CLI mode comparison (5 complete launches):
+process: 3.932369 sec / 5 launches (0.786474 sec/launch)
+analyze: 3.587351 sec / 5 launches (0.717470 sec/launch)
+stats: 3.633742 sec / 5 launches (0.726748 sec/launch)
