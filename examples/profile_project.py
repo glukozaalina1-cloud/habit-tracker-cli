@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import cProfile
+import os
 import pstats
+import shutil
 import subprocess
 import sys
 import timeit
@@ -18,6 +20,26 @@ from habit_tracker import (  # noqa: E402
     create_category_filter,
     create_frequency_filter,
 )
+
+
+def _run_cli(command: list[str]) -> None:
+    """Run the CLI, falling back to the Windows Python launcher if needed."""
+    try:
+        subprocess.run(
+            command, cwd=ROOT, capture_output=True, check=True
+        )
+    except PermissionError:
+        if os.name != "nt":
+            raise
+        launcher = shutil.which("py")
+        if launcher is None:
+            raise
+        subprocess.run(
+            [launcher, "-3.11", *command[1:]],
+            cwd=ROOT,
+            capture_output=True,
+            check=True,
+        )
 
 
 def main() -> None:
@@ -68,9 +90,7 @@ def main() -> None:
             "--as-of", "2026-12-19",
         ]
         elapsed = timeit.timeit(
-            lambda: subprocess.run(
-                command, cwd=ROOT, capture_output=True, check=True
-            ),
+            lambda: _run_cli(command),
             number=5,
         )
         lines.append(
