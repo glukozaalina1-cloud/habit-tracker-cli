@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import re
 import sys
 from datetime import date
 from pathlib import Path
@@ -33,6 +34,20 @@ def non_negative_int(value: str) -> int:
         message = "значение должно быть неотрицательным"
         raise argparse.ArgumentTypeError(message)
     return number
+
+
+def iso_date(value: str) -> date:
+    """Parse a calendar date written exactly as YYYY-MM-DD."""
+    if not re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}", value):
+        raise argparse.ArgumentTypeError(
+            "дата должна иметь строгий формат YYYY-MM-DD"
+        )
+    try:
+        return date.fromisoformat(value)
+    except ValueError as error:
+        raise argparse.ArgumentTypeError(
+            "указана несуществующая календарная дата"
+        ) from error
 
 
 def weekly_frequency(value: str) -> int:
@@ -79,7 +94,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--category", help="оставить привычки указанной категории"
     )
     parser.add_argument(
-        "--as-of",
+        "--as-of", type=iso_date,
         help="дата расчёта в формате YYYY-MM-DD (по умолчанию сегодня)",
     )
     parser.add_argument(
@@ -96,7 +111,11 @@ def run(args: argparse.Namespace, logger: logging.Logger) -> int:
         return 1
 
     try:
-        as_of = date.fromisoformat(args.as_of) if args.as_of else date.today()
+        as_of = (
+            args.as_of if isinstance(args.as_of, date)
+            else iso_date(args.as_of) if args.as_of
+            else date.today()
+        )
         tracker = HabitTracker.from_json(input_path)
     except (OSError, json.JSONDecodeError, ValueError) as error:
         logger.error("Ошибка входных данных: %s", error)
