@@ -151,8 +151,8 @@ python -m unittest discover -s tests -v
 Для проверки покрытия использовалась команда:
 
 ```bash
-coverage run --branch --source=habit_tracker -m unittest discover -s tests
-coverage report
+python -m coverage run --branch --source=habit_tracker -m unittest discover -s tests
+python -m coverage report
 ```
 
 Покрытие строк по отчёту coverage.py — 94%. Отдельно покрыто 46 из 54 ветвей, то есть 85,2%. Минимальный порог CI для покрытия строк — 70%. Покрыты фабрики, класс-анализатор, оба альтернативных конструктора, магические методы, конвейер, декораторы, логирование, CLI и граничные ситуации: пустой/несуществующий путь, некорректный JSON, неверная дата, недопустимая цель и нулевая недельная цель.
