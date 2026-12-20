@@ -146,12 +146,8 @@ python examples/profile_project.py
 
 Workflow `.github/workflows/tests.yml` запускает unit-тесты на Python 3.10–3.13. Для Python 3.11 дополнительно проверяется покрытие не ниже 75%.
 
-## Презентация
-
-В корне проекта находится `presentation.pdf` (9 слайдов). Для пересборки используйте `python examples/build_presentation.py`. Перед выступлением заполните на первом слайде ФИО, группу и ссылку на репозиторий.
-
 ## Автор и репозиторий
 
 - Автор: **Зиганшина Алина Руслановна**
 - Группа: **ИТ-3**
-- GitHub: ссылка будет добавлена после публикации публичного репозитория.
+- GitHub: https://github.com/glukozaalina1-cloud/habit-tracker-cli

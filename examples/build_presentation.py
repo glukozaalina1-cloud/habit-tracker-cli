@@ -111,7 +111,7 @@ pdf.drawCentredString(765, 250, "habits / streaks")
 pdf.setFillColor(MUTED); pdf.setFont("DejaVu", 12)
 pdf.drawString(66, 170, "Автор: Зиганшина Алина Руслановна")
 pdf.drawString(66, 145, "Группа: ИТ-3")
-pdf.drawString(66, 120, "Репозиторий: ссылка будет добавлена после публикации")
+pdf.drawString(66, 120, "Репозиторий: github.com/glukozaalina1-cloud/habit-tracker-cli")
 pdf.showPage()
 
 # 2. Domain
@@ -211,8 +211,8 @@ pdf.showPage()
 
 # 7. Tests
 slide("Тестирование", "Автоматические проверки", 7)
-for x, value, caption in [(100, "47", "тестов пройдено"),
-                          (390, "0", "ошибок"), (680, "92%", "покрытие кода")]:
+for x, value, caption in [(100, "45", "тестов пройдено"),
+                          (390, "0", "ошибок"), (680, "85%", "покрытие кода")]:
     pdf.setFillColor(PALE); pdf.roundRect(x, 205, 180, 145, 16, fill=1, stroke=0)
     pdf.setFillColor(BLUE); pdf.setFont("DejaVu-Bold", 38)
     pdf.drawCentredString(x + 90, 275, value)
@@ -245,11 +245,13 @@ pdf.showPage()
 slide("Итоги", "Результат проекта", 9)
 panel(60, 390, 400, "Готово", [
     "Модульная архитектура src/", "Три режима CLI и JSON",
-    "Фабрики, декораторы, classmethod", "Логирование, 47 тестов, профилирование",
+    "Фабрики, декораторы, classmethod", "Логирование, 45 тестов, профилирование",
 ])
-panel(500, 390, 400, "Перед сдачей", [
-    "Опубликовать проект в GitHub", "Добавить ссылку на репозиторий",
-    "Проверить feature-ветки и коммиты", "Отправить итоговую версию",
+panel(500, 390, 400, "Результат", [
+    "Проект опубликован на GitHub",
+    "Две feature-ветки объединены с main",
+    "GitHub Actions: Python 3.10–3.13",
+    "Покрытие тестами — 85%",
 ])
 pdf.setFillColor(NAVY); pdf.setFont("DejaVu-Bold", 20)
 pdf.drawCentredString(WIDTH / 2, 95, "Спасибо за внимание!")
