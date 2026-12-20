@@ -77,6 +77,14 @@ class TestFactories(unittest.TestCase):
         with self.assertRaises(ValueError):
             create_frequency_filter(2.5)
 
+    def test_streak_filter_ignores_invalid_date_values(self):
+        habit = dict(self.habit, dates=["2026-12-19", "not-a-date"])
+        self.assertTrue(create_streak_filter(1, date(2026, 12, 19))(habit))
+
+    def test_streak_filter_handles_non_list_dates(self):
+        habit = dict(self.habit, dates="2026-12-19")
+        self.assertFalse(create_streak_filter(1, date(2026, 12, 19))(habit))
+
 
 if __name__ == "__main__":
     unittest.main()
