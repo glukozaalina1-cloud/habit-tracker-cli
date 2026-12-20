@@ -38,7 +38,7 @@ def non_negative_int(value: str) -> int:
 
 def iso_date(value: str) -> date:
     """Parse a calendar date written exactly as YYYY-MM-DD."""
-    if not re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}", value):
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
         raise argparse.ArgumentTypeError(
             "дата должна иметь строгий формат YYYY-MM-DD"
         )
