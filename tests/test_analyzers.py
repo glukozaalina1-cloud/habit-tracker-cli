@@ -147,6 +147,23 @@ class TestHabitTracker(unittest.TestCase):
         )
         self.assertEqual(result, 5)
 
+    def test_longest_streak_resets_after_missing_day(self):
+        habit = dict(
+            self.items[0],
+            dates=[
+                "2026-12-15",
+                "2026-12-16",
+                "2026-12-18",
+                "2026-12-19",
+            ],
+        )
+        tracker = HabitTracker([habit])
+
+        self.assertEqual(
+            tracker.longest_streak(tracker.habits[0]),
+            2,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
