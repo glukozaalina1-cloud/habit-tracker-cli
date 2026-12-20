@@ -89,49 +89,40 @@ class TestPipelineAndDecorators(unittest.TestCase):
         )
         self.assertEqual(run(args, Mock()), 1)
 
-def test_logger_configures_console_and_file_handlers(self):
-    import logging
-    import tempfile
-    from pathlib import Path
+    def test_logger_configures_console_and_file_handlers(self):
+        import logging
 
-    from habit_tracker.logger import configure_logger
+        from habit_tracker.logger import setup_logging
 
-    with tempfile.TemporaryDirectory() as folder:
-        log_path = Path(folder) / "app.log"
+        with tempfile.TemporaryDirectory() as folder:
+            log_path = Path(folder) / "app.log"
+            logger = setup_logging(verbose=True, log_path=log_path)
 
-        logger = configure_logger(
-            log_file=log_path,
-            verbose=True,
-        )
-
-        try:
-            self.assertTrue(
-                any(
-                    isinstance(handler, logging.FileHandler)
-                    for handler in logger.handlers
+            try:
+                self.assertTrue(
+                    any(isinstance(handler, logging.FileHandler)
+                        for handler in logger.handlers)
                 )
-            )
-
-            self.assertTrue(
-                any(
-                    isinstance(handler, logging.StreamHandler)
-                    and not isinstance(handler, logging.FileHandler)
-                    for handler in logger.handlers
+                self.assertTrue(
+                    any(isinstance(handler, logging.StreamHandler)
+                        and not isinstance(handler, logging.FileHandler)
+                        for handler in logger.handlers)
                 )
-            )
 
-            logger.info("test log entry")
+                logger.info("тестовая запись")
+                for handler in logger.handlers:
+                    handler.flush()
 
-            for handler in logger.handlers:
-                handler.flush()
+                self.assertTrue(log_path.exists())
+                self.assertIn(
+                    "тестовая запись",
+                    log_path.read_text(encoding="utf-8"),
+                )
+            finally:
+                for handler in logger.handlers[:]:
+                    logger.removeHandler(handler)
+                    handler.close()
 
-            self.assertTrue(log_path.exists())
-            self.assertIn("test log entry", log_path.read_text(encoding="utf-8"))
-
-        finally:
-            for handler in logger.handlers[:]:
-                handler.close()
-                logger.removeHandler(handler)
 
     def test_cli_returns_two_when_output_path_is_directory(self):
         with tempfile.TemporaryDirectory() as folder:
