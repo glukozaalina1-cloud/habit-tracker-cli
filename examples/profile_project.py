@@ -23,23 +23,33 @@ from habit_tracker import (  # noqa: E402
 
 
 def _run_cli(command: list[str]) -> None:
-    """Run the CLI, falling back to the Windows Python launcher if needed."""
+    """Run the CLI, retrying via the Windows launcher after a Windows process failure."""
     try:
         subprocess.run(
             command, cwd=ROOT, capture_output=True, check=True
         )
+        return
     except PermissionError:
         if os.name != "nt":
             raise
-        launcher = shutil.which("py")
-        if launcher is None:
+    except subprocess.CalledProcessError as error:
+        # 0xC0000005 (access violation), as reported signed or unsigned.
+        if os.name != "nt" or error.returncode not in (
+            3221225477, -1073741819
+        ):
             raise
-        subprocess.run(
-            [launcher, "-3.11", *command[1:]],
-            cwd=ROOT,
-            capture_output=True,
-            check=True,
+
+    launcher = shutil.which("py")
+    if launcher is None:
+        raise RuntimeError(
+            "Не удалось запустить Python напрямую, а команда py не найдена."
         )
+    subprocess.run(
+        [launcher, "-3.11", *command[1:]],
+        cwd=ROOT,
+        capture_output=True,
+        check=True,
+    )
 
 
 def main() -> None:
@@ -82,7 +92,7 @@ def main() -> None:
         stats = pstats.Stats(profiler, stream=output).sort_stats("cumulative")
         stats.print_stats(5)
 
-    lines.append("\nCLI mode comparison (5 complete launches):")
+    lines.append("\\nCLI mode comparison (5 complete launches):")
     for mode in ("process", "analyze", "stats"):
         command = [
             sys.executable, "main.py", "-i", "data/habits.json", "-o",
@@ -99,8 +109,8 @@ def main() -> None:
         )
 
     output_path = ROOT / "profiling" / "timeit.txt"
-    output_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print("\n".join(lines))
+    output_path.write_text("\\n".join(lines) + "\\n", encoding="utf-8")
+    print("\\n".join(lines))
     print(f"cProfile top-5 saved to: {profile_path}")
     print(f"timeit results saved to: {output_path}")
 
