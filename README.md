@@ -143,8 +143,8 @@ python -m unittest discover -s tests -v
 Проверка покрытия:
 
 ```bash
-coverage run --branch --source=habit_tracker -m unittest discover -s tests
-coverage report
+python -m coverage run --branch --source=habit_tracker -m unittest discover -s tests
+python -m coverage report
 ```
 
 Порог покрытия строк, установленный в `pyproject.toml`, — 70%. В CI дополнительно запускается отчёт coverage.py с проверкой этого порога.
