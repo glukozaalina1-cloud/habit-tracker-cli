@@ -92,7 +92,7 @@ def main() -> None:
         stats = pstats.Stats(profiler, stream=output).sort_stats("cumulative")
         stats.print_stats(5)
 
-    lines.append("\\nCLI mode comparison (5 complete launches):")
+    lines.append("\nCLI mode comparison (5 complete launches):")
     for mode in ("process", "analyze", "stats"):
         command = [
             sys.executable, "main.py", "-i", "data/habits.json", "-o",
@@ -109,8 +109,8 @@ def main() -> None:
         )
 
     output_path = ROOT / "profiling" / "timeit.txt"
-    output_path.write_text("\\n".join(lines) + "\\n", encoding="utf-8")
-    print("\\n".join(lines))
+    output_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print("\n".join(lines))
     print(f"cProfile top-5 saved to: {profile_path}")
     print(f"timeit results saved to: {output_path}")
 
