@@ -141,6 +141,12 @@ class TestHabitTracker(unittest.TestCase):
         self.assertIn("current_streaks", stats)
         self.assertIn("categories", stats)
 
+    def test_current_streak_uses_yesterday_if_not_completed_today(self):
+        result = self.tracker.calculate_current_streak(
+            self.tracker.habits[0], date(2026, 12, 20)
+        )
+        self.assertEqual(result, 5)
+
 
 if __name__ == "__main__":
     unittest.main()
