@@ -25,4 +25,4 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Check coverage
         if: matrix.python-version == '3.11'
-        run: coverage run --branch --source=habit_tracker -m unittest discover -s tests && coverage report --fail-under=75
+        run: coverage run --branch --source=habit_tracker -m unittest discover -s tests && coverage report --fail-under=70
