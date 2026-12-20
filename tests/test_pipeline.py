@@ -4,6 +4,7 @@ import json
 import tempfile
 import sys
 import unittest
+from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
@@ -72,6 +73,29 @@ class TestPipelineAndDecorators(unittest.TestCase):
             parser.parse_args([
                 "-i", "in.json", "-o", "out.json", "-m", "process",
                 "--min-per-week", "8",
+            ])
+
+    def test_cli_accepts_strict_iso_date(self):
+        args = build_parser().parse_args([
+            "-i", "in.json", "-o", "out.json", "-m", "stats",
+            "--as-of", "2026-12-20",
+        ])
+        self.assertEqual(args.as_of, date(2026, 12, 20))
+
+    def test_cli_rejects_noncanonical_iso_date(self):
+        for value in ("2026-1-02", "2026-12-2", "20261220", "2026/12/20"):
+            with self.subTest(value=value):
+                with self.assertRaises(SystemExit):
+                    build_parser().parse_args([
+                        "-i", "in.json", "-o", "out.json", "-m", "stats",
+                        "--as-of", value,
+                    ])
+
+    def test_cli_rejects_impossible_calendar_date(self):
+        with self.assertRaises(SystemExit):
+            build_parser().parse_args([
+                "-i", "in.json", "-o", "out.json", "-m", "stats",
+                "--as-of", "2026-02-30",
             ])
 
     def test_cli_accepts_weekly_frequency_seven(self):
